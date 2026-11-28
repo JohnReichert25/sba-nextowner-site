@@ -3,7 +3,7 @@ Writes source/report.html, which pipeline/build_site.py injects at <!--REPORT-->
 Usage: python3 pipeline/report_build.py"""
 import json, glob, collections, statistics, html
 IX = json.load(open('data/sba/index.json'))
-yr = collections.Counter(); st = collections.defaultdict(collections.Counter); tr = collections.defaultdict(list); lend = collections.Counter()
+yr = collections.Counter(); st = collections.defaultdict(collections.Counter); tr = collections.defaultdict(list); lend = collections.Counter(); lend_st = collections.defaultdict(collections.Counter)
 for f in glob.glob('data/sba/*.json'):
     if f.endswith('index.json'): continue
     j = json.load(open(f))
@@ -11,7 +11,7 @@ for f in glob.glob('data/sba/*.json'):
         if r[10] == 'Buyout' and r[11] != 'Canceled':
             y = r[5][:4]; yr[y] += 1; st[j['state']][y] += 1
             tr['Plumbing & HVAC' if r[4] in ('HVAC', 'Plumbing') else r[4]].append(r[6])
-            if r[7]: lend[r[7]] += 1
+            if r[7]: lend[r[7]] += 1; lend_st[r[7]][j['state']] += 1
 ASOF = IX['asof']; M = ['January','February','March','April','May','June','July','August','September','October','November','December']
 ay, am, ad = ASOF.split('-'); ASOF_T = f'{M[int(am)-1]} {int(ad)}, {ay}'; CUR = ay
 Q = {'03': 'Q1', '06': 'Q2', '09': 'Q3', '12': 'Q4'}[am]
@@ -29,7 +29,7 @@ for s, c in st.items():
     if a >= 20: risers.append((s, round((b - a) / a * 100), a, b))
 risers.sort(key=lambda x: -x[1]); risers = risers[:5]
 trades = sorted(((t, len(v), statistics.median(v)) for t, v in tr.items()), key=lambda x: -x[1])
-lenders = lend.most_common(5); top2 = lenders[0][1] + lenders[1][1]; top2pct = round(top2 / total_bo * 100)
+lenders = lend.most_common(10); top2 = lenders[0][1] + lenders[1][1]; top2pct = round(top2 / total_bo * 100)
 NAME = {k: v['name'] for k, v in IX['states'].items()}
 esc = html.escape
 def money_k(x): return f'${x/1e6:.1f}M' if x >= 1e6 else f'${x/1000:,.0f}K'
@@ -63,7 +63,10 @@ def map_svg(w=840):
         o.append(f'<g role="button" tabindex="0" aria-label="{esc(tip)}. Load deals" onClick="{{{{mapClick.{k}}}}}" style="cursor: pointer;"><title>{esc(tip)}</title><rect x="{x:.1f}" y="{y:.1f}" width="{s:.1f}" height="{s:.1f}" rx="7" fill="{RAMP[i]}" stroke="{{{{mapStroke.{k}}}}}" stroke-width="4"/><text x="{x+s/2:.1f}" y="{y+s/2-2:.1f}" text-anchor="middle" font-size="{c*.24:.1f}" font-weight="700" fill="{tc}">{k}</text><text x="{x+s/2:.1f}" y="{y+s/2+c*.2:.1f}" text-anchor="middle" font-size="{c*.18:.1f}" fill="{tc}">{v}</text>' + (f'<text x="{x+s-6:.1f}" y="{y+c*.2:.1f}" text-anchor="end" font-size="{c*.18:.1f}" font-weight="700" fill="#F2B544">▲</text>' if rise else '') + '</g>')
     o.append('</svg>'); return ''.join(o)
 legend = '<div style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #4A5E62; flex-wrap: wrap;"><span>Fewer</span>' + ''.join(f'<span style="width: 22px; height: 10px; border-radius: 2px; background: {c}; display: inline-block;"></span>' for c in RAMP) + '<span>More buyouts</span><span style="margin-left: 10px; color: #B07A00; font-weight: 700;">▲ rising fastest</span></div>'
-lend_rows = ''.join(f'<div style="display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid #E8EEED; font-size: 14px;"><span>{esc(n)}</span><strong>{c:,}</strong></div>' for n, c in lenders)
+def reach(n):
+    k = len(lend_st[n]); top = ', '.join(x for x, _ in lend_st[n].most_common(3))
+    return f'Buyouts in {k} states · most in {top}'
+lend_rows = ''.join(f'<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 8px 0; border-top: 1px solid #E8EEED; font-size: 14px;"><span style="display: flex; flex-direction: column; gap: 2px;"><span>{esc(n)}</span><span style="font-size: 12px; color: #4A5E62;">{reach(n)}</span></span><strong>{c:,}</strong></div>' for n, c in lenders)
 lead_txt = ', '.join(NAME[s] for s, _ in leaders[:-1]) + ' and ' + NAME[leaders[-1][0]]
 rise_txt = '; '.join(f'{NAME[s]} up {p}%' for s, p, a, b in risers)
 top_t, mid_t = trades[0], next(t for t in trades if t[0] == 'Plumbing & HVAC')
@@ -88,7 +91,7 @@ H = f'''<section id="report" style="background: #062A30; color: #FFFFFF;">
 <section style="padding: 28px 24px 0;">
 <div style="max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 18px;">
 <div style="{card}"><h2 style="margin: 0; font-size: 22px; font-weight: 700; font-stretch: 115%; line-height: 1.2;">{esc(top_t[0])} leads. {esc(mid_t[0])} deals run bigger.</h2><p style="margin: 0; font-size: 14px; line-height: 1.55; color: #4A5E62;">{esc(top_t[0])} had the most buyouts ({top_t[1]:,}). {esc(mid_t[0])} deals ran bigger, with a median loan of {money_k(mid_t[2])} vs {money_k(top_t[2])}. {esc(big_t[0])} carry the largest loans ({money_k(big_t[2])} median).</p><div style="display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; color: #4A5E62;"><span>BUYOUTS SINCE 2018</span><span>MEDIAN LOAN</span></div>{trade_svg()}</div>
-<div style="{card}"><h2 style="margin: 0; font-size: 22px; font-weight: 700; font-stretch: 115%; line-height: 1.2;">Two lenders do about {"a fifth" if 18 <= top2pct <= 22 else str(top2pct) + "%"} of all buyouts.</h2><p style="margin: 0; font-size: 14px; line-height: 1.55; color: #4A5E62;">{esc(lenders[0][0])} financed {lenders[0][1]:,} and {esc(lenders[1][0])} {lenders[1][1]:,}. Know who says yes to deals like yours before you call.</p><div style="font-size: 11px; font-weight: 700; letter-spacing: 0.06em; color: #4A5E62;">MOST ACTIVE BUYOUT LENDERS SINCE 2018</div><div>{lend_rows}</div></div>
+<div style="{card}"><h2 style="margin: 0; font-size: 22px; font-weight: 700; font-stretch: 115%; line-height: 1.2;">Two lenders do about {"a fifth" if 18 <= top2pct <= 22 else str(top2pct) + "%"} of all buyouts.</h2><p style="margin: 0; font-size: 14px; line-height: 1.55; color: #4A5E62;">{esc(lenders[0][0])} financed {lenders[0][1]:,} and {esc(lenders[1][0])} {lenders[1][1]:,}. Some made buyout loans in 40-plus states; others focus on a handful. Know who says yes to deals like yours before you call.</p><div style="font-size: 11px; font-weight: 700; letter-spacing: 0.06em; color: #4A5E62;">TOP 10 BUYOUT LENDERS SINCE 2018 · BUYOUTS FINANCED</div><div>{lend_rows}</div></div>
 </div>
 </section>
 <section id="map" style="padding: 18px 24px 0;">
