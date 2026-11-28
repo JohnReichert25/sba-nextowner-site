@@ -44,7 +44,12 @@ window.__render();})();
 '''.replace('JSCODE',js)
 html='''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Next Owner</title>'''+helmet+'''</head>
+<title>Become the Next Owner</title>
+<meta name="description" content="Check whether a small-business purchase clears the SBA's loan rules, and see real SBA-financed buyouts in your state and trade, each cited to the official record.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#062A30">'''+helmet+'''</head>
 <body><div id="root"></div><template id="tpl">'''+body+'''</template>
 <script>'''+engine+'''</script></body></html>'''
 open('index.html','w').write(html)
