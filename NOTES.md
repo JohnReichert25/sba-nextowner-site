@@ -43,7 +43,8 @@ attaches them (or they're read from his Downloads folder).
 4. `python3 pipeline/build_site.py`, review, commit, push (GitHub Pages serves becomethenextowner.com).
 
 ## Weekly roadmap (Sundays)
-Done: (1) nationwide deal history.
+Done: (1) nationwide deal history; quarterly report section (direction C) with clickable map; top-10 lenders nationwide plus per-state lender view.
+Next: Q2–Q3 2026 report as email sign-up incentive; email tool with state/trade preferences + privacy page; weekly license-change alerts (Florida first); state-and-trade landing pages for search; Long-established shops beyond Florida (Texas next).
 1. Nationwide deal history (all states, from the same SBA files) + state filter.
 2. Texas licenses (TDLR) for "Long-established shops."
 3. More trades: electrical, roofing, landscaping, etc. (NAICS codes).

@@ -402,7 +402,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
 class Component extends DCLogic {
 constructor(props) {
 super(props);
-this.state = { tab: 'history', profile: '', infoKey: '', fSort: 'new', fYear: 'All', fCounty: 'All', fCity: 'All', fTrade: 'All', fSize: 'All', fKind: 'All', fLender: 'All', fOutcome: 'funded', price: 900000, cashFlow: 220000, manager: 0, rate: 10, term: 10, down: 10, sellerNote: 5, workingCap: 50000, fees: 30000, cmCounty: 'All', cmTrade: 'All', cmOne: 'any', saleCounty: 'Hillsborough', cPrice: 900000, cf: 220000, cDown: 90000, seller: 0, runSelf: 'yes', exp: '3', credit: '720', reserves: 40000, returns: 'yes', matches: 'yes', elig: 'none', dhState: 'FL', dataTick: 0, loadErr: '' };
+this.state = { tab: 'history', profile: '', infoKey: '', fSort: 'new', fYear: 'All', fCounty: 'All', fCity: 'All', fTrade: 'All', fSize: 'All', fKind: 'All', fLender: 'All', fOutcome: 'funded', price: 900000, cashFlow: 220000, manager: 0, rate: 10, term: 10, down: 10, sellerNote: 5, workingCap: 50000, fees: 30000, cmCounty: 'All', cmTrade: 'All', cmOne: 'any', saleCounty: 'Hillsborough', cPrice: 900000, cf: 220000, cDown: 90000, seller: 0, runSelf: 'yes', exp: '3', credit: '720', reserves: 40000, returns: 'yes', matches: 'yes', elig: 'none', dhState: 'FL', lenderView: 'nat', dataTick: 0, loadErr: '' };
 this.cache = {};
 this.loadState('FL');
 }
@@ -574,7 +574,25 @@ const pass = dscr >= 1.25;
 const setK = (k) => (e) => { const o = {}; o[k] = e.target.value; this.setState(o); };
 const calcDefs = [['price', 'Asking price ($)'], ['cashFlow', 'Yearly cash flow on tax returns ($)'], ['manager', 'Manager salary if you won\'t run it ($)'], ['rate', 'Interest rate (%)'], ['term', 'Loan term (years)'], ['down', 'Down payment (% of price)'], ['sellerNote', 'Seller loan on full standby (% of price)'], ['workingCap', 'Working capital you\'ll need ($)'], ['fees', 'SBA fees and closing costs ($)']];
 return Object.assign({
-mapClick: Object.keys(IX.states).reduce((o, k) => { o[k] = () => { this.setState({ fCounty: 'All', fCity: 'All', fLender: 'All', tab: 'history' }); this.loadState(k); setTimeout(() => { const el = document.getElementById('explore'); if (el) el.scrollIntoView({ behavior: 'smooth' }); }, 60); }; return o; }, {}),
+lvIsNat: s.lenderView !== 'st', lvIsSt: s.lenderView === 'st',
+lvNatSel: s.lenderView !== 'st' ? 'true' : 'false', lvStSel: s.lenderView === 'st' ? 'true' : 'false',
+lvNat: () => this.setState({ lenderView: 'nat' }), lvSt: () => this.setState({ lenderView: 'st' }),
+lvNatStyle: s.lenderView !== 'st' ? 'min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #062A30; background: #062A30; color: #FFFFFF; font-size: 13px; font-weight: 700; font-family: Archivo, sans-serif; cursor: pointer;' : 'min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #B8C7C5; background: #FFFFFF; color: #12262A; font-size: 13px; font-weight: 600; font-family: Archivo, sans-serif; cursor: pointer;',
+lvStStyle: s.lenderView === 'st' ? 'min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #062A30; background: #062A30; color: #FFFFFF; font-size: 13px; font-weight: 700; font-family: Archivo, sans-serif; cursor: pointer;' : 'min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #B8C7C5; background: #FFFFFF; color: #12262A; font-size: 13px; font-weight: 600; font-family: Archivo, sans-serif; cursor: pointer;',
+lvStLabel: SN2,
+...(() => {
+const bo = all.filter((r) => r.kind === 'Buyout' && r.status !== 'Canceled' && r.lender);
+const cnt = {}; const tot = {};
+bo.forEach((r) => { cnt[r.lender] = (cnt[r.lender] || 0) + 1; });
+all.filter((r) => r.status !== 'Canceled' && r.lender).forEach((r) => { tot[r.lender] = (tot[r.lender] || 0) + 1; });
+const top = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a] || a.localeCompare(b)).slice(0, 10);
+return {
+lvStTitle: 'TOP BUYOUT LENDERS IN ' + SN2.toUpperCase() + ' SINCE 2018 · BUYOUTS FINANCED',
+lvRows: top.map((n) => ({ name: n, n: String(cnt[n]), sub: (tot[n] || 0).toLocaleString('en-US') + ' SBA loans in ' + SN2 + ' in the trades we cover since 2010' })),
+lvNote: loading ? 'Loading ' + SN2 + '…' : (top.length ? bo.length + ' buyouts in ' + SN2 + ' had a lender on record. Pick another state on the map to compare.' : 'No buyouts with a lender on record in ' + SN2 + ' yet. Try a neighboring state on the map.')
+};
+})(),
+mapClick: Object.keys(IX.states).reduce((o, k) => { o[k] = () => { this.setState({ fCounty: 'All', fCity: 'All', fLender: 'All', tab: 'history', lenderView: 'st' }); this.loadState(k); setTimeout(() => { const el = document.getElementById('explore'); if (el) el.scrollIntoView({ behavior: 'smooth' }); }, 60); }; return o; }, {}),
 mapStroke: Object.keys(IX.states).reduce((o, k) => { o[k] = k === s.dhState ? '#F2B544' : 'none'; return o; }, {}),
 mapNote: 'Now showing: ' + SN2 + '.',
 onDownload: () => {
