@@ -27,19 +27,22 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
 <div style="max-width: 1240px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;">
 <span style="font-weight: 700; font-stretch: 125%; font-size: 21px; color: #FFFFFF; letter-spacing: 0.01em; display: inline-flex; align-items: center; gap: 10px;"><img src="favicon.svg" alt="" width="28" height="28" style="display: block;">Become the Next Owner</span>
 <nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 22px; font-size: 15px;">
+<a href="#report" style="text-decoration: none; color: #E6EEEC;">The report</a>
 <a href="#explore" style="text-decoration: none; color: #E6EEEC;">Funded deals</a>
 <a href="#sources" style="text-decoration: none; color: #E6EEEC;">Sources</a>
 <a href="#check" style="text-decoration: none; background: #F2B544; color: #062A30; padding: 11px 18px; border-radius: 6px; font-weight: 700; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center;">Check my deal</a>
 </nav>
 </div>
 </header>
+<!--REPORT-->
 
-<section id="check" style="background: #062A30; color: #FFFFFF;">
+<section id="check" style="background: #062A30; color: #FFFFFF; margin-top: 36px;">
 <div style="max-width: 1240px; margin: 0 auto; padding: 48px 24px 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 40px; align-items: start;">
 
 <div style="display: flex; flex-direction: column; gap: 22px;">
 <div style="display: flex; flex-direction: column; gap: 14px;">
-<h1 style="margin: 0; font-weight: 700; font-stretch: 125%; font-size: clamp(36px, 4.6vw, 54px); line-height: 1.02;">Will your deal clear the SBA's bar?</h1>
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #F2B544;">RUN YOUR OWN DEAL</span>
+<h2 style="margin: 0; font-weight: 700; font-stretch: 125%; font-size: clamp(32px, 4.2vw, 48px); line-height: 1.04;">Will your deal clear the SBA's bar?</h2>
 <p style="margin: 0; font-size: 18px; line-height: 1.6; color: #C9D8D6;">Answer 11 questions. See whether your deal passes the SBA's rules, what lenders will look at next, and deals like it that already got funded.</p>
 <p style="margin: 0; font-size: 14px; color: #9DB5B5; display: flex; gap: 8px; align-items: center;"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>Nothing you enter leaves your browser. We don't collect, save or share it.</p>
 </div>
@@ -571,6 +574,9 @@ const pass = dscr >= 1.25;
 const setK = (k) => (e) => { const o = {}; o[k] = e.target.value; this.setState(o); };
 const calcDefs = [['price', 'Asking price ($)'], ['cashFlow', 'Yearly cash flow on tax returns ($)'], ['manager', 'Manager salary if you won\'t run it ($)'], ['rate', 'Interest rate (%)'], ['term', 'Loan term (years)'], ['down', 'Down payment (% of price)'], ['sellerNote', 'Seller loan on full standby (% of price)'], ['workingCap', 'Working capital you\'ll need ($)'], ['fees', 'SBA fees and closing costs ($)']];
 return Object.assign({
+mapClick: Object.keys(IX.states).reduce((o, k) => { o[k] = () => { this.setState({ fCounty: 'All', fCity: 'All', fLender: 'All', tab: 'history' }); this.loadState(k); setTimeout(() => { const el = document.getElementById('explore'); if (el) el.scrollIntoView({ behavior: 'smooth' }); }, 60); }; return o; }, {}),
+mapStroke: Object.keys(IX.states).reduce((o, k) => { o[k] = k === s.dhState ? '#F2B544' : 'none'; return o; }, {}),
+mapNote: 'Now showing: ' + SN2 + '.',
 onDownload: () => {
 const q = (v) => { const t = String(v == null ? '' : v); return /[",\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; };
 const head = ['Business', 'Approved', 'State', 'County', 'City', 'Trade', 'Loan amount', 'Lender', 'Term (months)', 'Jobs reported', 'Deal type', 'Outcome'];

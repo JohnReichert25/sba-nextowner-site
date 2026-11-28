@@ -1,5 +1,7 @@
 import re
 src=open('source/site.dc.html').read()
+# report_inject: insert the generated quarterly report section
+src=src.replace('<!--REPORT-->', open('source/report.html').read())
 # sba_index_inject: always embed the current data/sba/index.json so state counts match the data files
 import json as _j, re as _r
 _ix=_j.dumps(_j.load(open('data/sba/index.json')),separators=(',',':'))

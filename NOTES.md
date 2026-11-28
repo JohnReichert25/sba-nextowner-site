@@ -36,6 +36,12 @@ attaches them (or they're read from his Downloads folder).
 - Readiness check runs only in the visitor's browser; nothing collected.
 - Never call output a valuation, appraisal or advice. No brokering or success fees.
 
+## Quarterly refresh (when SBA posts new FOIA files)
+1. Download both 7(a) FOIA CSVs (FY2010-FY2019, FY2020-Present) for the new as-of date.
+2. `python3 pipeline/sba_national.py <dir> YYYY-MM-DD`
+3. `python3 pipeline/report_build.py` (rebuilds the report section: headline numbers, trades, lenders, leaders, risers)
+4. `python3 pipeline/build_site.py`, review, commit, push (GitHub Pages serves becomethenextowner.com).
+
 ## Weekly roadmap (Sundays)
 Done: (1) nationwide deal history.
 1. Nationwide deal history (all states, from the same SBA files) + state filter.
