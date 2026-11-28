@@ -27,11 +27,9 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
 <div style="max-width: 1240px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;">
 <span style="font-weight: 700; font-stretch: 125%; font-size: 21px; color: #FFFFFF; letter-spacing: 0.01em;">Next Owner</span>
 <nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 22px; font-size: 15px;">
-<a href="#check" style="text-decoration: none; color: #E6EEEC;">Check my deal</a>
 <a href="#explore" style="text-decoration: none; color: #E6EEEC;">Funded deals</a>
 <a href="#sources" style="text-decoration: none; color: #E6EEEC;">Sources</a>
-<a href="#pricing" style="text-decoration: none; color: #E6EEEC;">Pricing</a>
-<a href="#start" style="text-decoration: none; background: #F2B544; color: #062A30; padding: 11px 18px; border-radius: 6px; font-weight: 700; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center;">Get a free state snapshot</a>
+<a href="#check" style="text-decoration: none; background: #F2B544; color: #062A30; padding: 11px 18px; border-radius: 6px; font-weight: 700; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center;">Check my deal</a>
 </nav>
 </div>
 </header>
@@ -134,7 +132,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
 </div>
 <div style="padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
 <span style="font-size: 15px;"><strong>{{countText}}</strong> SBA 7(a) loans match{{moreText}} Tap a business for its full profile.</span>
-<button type="button" style="min-height: 44px; padding: 0 16px; border: none; background: #062A30; color: #FFFFFF; border-radius: 6px; font-size: 14px; font-weight: 600; font-family: Archivo, sans-serif; cursor: pointer;">Download Excel</button><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.06em; background: #FFE9B8; color: #6B4A00; padding: 3px 7px; border-radius: 4px; margin-left: 8px; vertical-align: middle;">NOT WORKING YET</span>
+<button type="button" onClick="{{onDownload}}" style="min-height: 44px; padding: 0 16px; border: none; background: #062A30; color: #FFFFFF; border-radius: 6px; font-size: 14px; font-weight: 600; font-family: Archivo, sans-serif; cursor: pointer;">Download spreadsheet</button>
 </div>
 
 <sc-if value="{{hasInfo}}" hint-placeholder-val="{{ false }}">
@@ -248,8 +246,8 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
 </sc-for>
 </div>
 <div style="grid-column: 1 / -1; background: #062A30; color: #FFFFFF; border-radius: 12px; padding: 24px 26px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px;">
-<div style="display: flex; flex-direction: column; gap: 6px; max-width: 680px;"><span style="font-size: 24px; font-weight: 700; font-stretch: 115%;">Found one? Get the brief on it.</span><span style="font-size: 15px; line-height: 1.6; color: #C9D8D6;">Send us the listing. Within 48 hours you get its SBA check, every loan, license and company filing on record, and the questions to ask the seller, each cited to the source.</span></div>
-<span style="display: inline-flex; align-items: center; gap: 10px;"><span style="background: #F2B544; color: #062A30; padding: 14px 22px; border-radius: 6px; font-weight: 700; font-size: 16px;">Get the brief, $99</span><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.06em; background: #FFE9B8; color: #6B4A00; padding: 3px 7px; border-radius: 4px;">NOT WORKING YET</span></span>
+<div style="display: flex; flex-direction: column; gap: 6px; max-width: 680px;"><span style="font-size: 24px; font-weight: 700; font-stretch: 115%;">Found one? Run its numbers.</span><span style="font-size: 15px; line-height: 1.6; color: #C9D8D6;">Put the asking price and the cash flow from the listing into the check at the top. You&#39;ll see if it clears the SBA&#39;s bar, and how many deals like it got funded in that state.</span></div>
+<a href="#check" style="text-decoration: none; background: #F2B544; color: #062A30; padding: 14px 22px; border-radius: 6px; font-weight: 700; font-size: 16px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center;">Check a deal</a>
 </div>
 </div>
 </sc-if>
@@ -305,30 +303,18 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
 </div>
 </section>
 
-<section id="pricing" style="padding: 0 24px 72px;">
-<div style="max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
-<div style="background: #FFFFFF; border: 1px solid #D5DFDD; border-radius: 10px; padding: 26px; display: flex; flex-direction: column; gap: 10px;"><h3 style="margin: 0; font-size: 16px; font-weight: 700;">State snapshot</h3><div style="font-size: 38px; font-weight: 700; font-stretch: 118%; color: #062A30;">Free</div><p style="margin: 0; font-size: 14px; line-height: 1.6;">Recent financed deals for one trade in one state.</p></div>
-<div style="background: #062A30; color: #FFFFFF; border-radius: 10px; padding: 26px; display: flex; flex-direction: column; gap: 10px;"><h3 style="margin: 0; font-size: 16px; font-weight: 700;">Deal brief</h3><div style="font-size: 38px; font-weight: 700; font-stretch: 118%; color: #F2B544;">$99</div><p style="margin: 0; font-size: 14px; line-height: 1.6; color: #C9D8D6;">One business, every record, cited, within 48 hours.</p></div>
-<div style="background: #FFFFFF; border: 1px solid #D5DFDD; border-radius: 10px; padding: 26px; display: flex; flex-direction: column; gap: 10px;"><h3 style="margin: 0; font-size: 16px; font-weight: 700;">State watch</h3><div style="font-size: 38px; font-weight: 700; font-stretch: 118%; color: #062A30;">[PRICE]/mo</div><p style="margin: 0; font-size: 14px; line-height: 1.6;">The full explorer, profiles and Excel downloads for your state, with change alerts.</p></div>
+<section id="free" style="padding: 0 24px 72px;">
+<div style="max-width: 1240px; margin: 0 auto; background: #062A30; color: #FFFFFF; border-radius: 12px; padding: 28px 30px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;">
+<span style="font-size: clamp(22px, 2.6vw, 30px); font-weight: 700; font-stretch: 115%;">Free while we build. Every number cited to its source.</span>
+<a href="#check" style="text-decoration: none; background: #F2B544; color: #062A30; padding: 14px 22px; border-radius: 6px; font-weight: 700; font-size: 16px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center;">Check my deal</a>
 </div>
 </section>
 
-<section id="start" style="background: #062A30; color: #FFFFFF; padding: 72px 24px;">
-<div style="max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px;">
-<h2 style="margin: 0; font-size: clamp(30px, 4vw, 44px); font-weight: 700; font-stretch: 118%;">Get your free state snapshot.<span style="font-size: 11px; font-weight: 700; letter-spacing: 0.06em; background: #FFE9B8; color: #6B4A00; padding: 3px 7px; border-radius: 4px; margin-left: 8px; vertical-align: middle;">NOT WORKING YET</span></h2>
-<form style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px;">
-<div style="display: flex; flex-direction: column; gap: 5px;"><label for="s1" style="font-size: 14px;">Email</label><input id="s1" type="email" placeholder="you@email.com" style="min-height: 46px; padding: 0 10px; border-radius: 6px; border: none; font-size: 16px; font-family: Archivo, sans-serif;"></div>
-<div style="display: flex; flex-direction: column; gap: 5px;"><label for="s2" style="font-size: 14px;">State</label><select id="s2" style="min-height: 46px; padding: 0 8px; border-radius: 6px; border: none; font-size: 16px; font-family: Archivo, sans-serif;"><option>Florida</option><option>Texas</option><option>Another state (notify me)</option></select></div>
-<div style="display: flex; flex-direction: column; gap: 5px;"><label for="s3" style="font-size: 14px;">Trade</label><select id="s3" style="min-height: 46px; padding: 0 8px; border-radius: 6px; border: none; font-size: 16px; font-family: Archivo, sans-serif;"><option>HVAC</option><option>Plumbing</option><option>Electrical</option><option>Other</option></select></div>
-<button type="button" style="min-height: 46px; align-self: end; border: none; border-radius: 6px; background: #F2B544; color: #062A30; font-weight: 700; font-size: 16px; font-family: Archivo, sans-serif; cursor: pointer;">Send my snapshot</button>
-</form>
-</div>
-</section>
 
 <footer style="background: #041C21; color: #9DB5B5;">
 <div style="max-width: 1240px; margin: 0 auto; padding: 28px 24px; display: flex; flex-direction: column; gap: 8px; font-size: 13px; line-height: 1.6;">
-<div>Next Owner, built by John Reichert. [YOUR LLC NAME], Saratoga Springs, New York.</div>
-<div>Privacy: answers to the readiness check stay in your browser and are never collected, saved or shared. The snapshot form collects your email, state and trade only to send the snapshot.</div>
+<div>Next Owner, built by John Reichert, Saratoga Springs, New York.</div>
+<div>Privacy: answers to the readiness check stay in your browser and are never collected, saved or shared. We don't collect any personal information on this site.</div>
 <div>Information only. Not advice, a valuation, a loan commitment or a brokerage service. We show business-level fields only; owners can request removal.</div>
 </div>
 </footer>
@@ -585,6 +571,16 @@ const pass = dscr >= 1.25;
 const setK = (k) => (e) => { const o = {}; o[k] = e.target.value; this.setState(o); };
 const calcDefs = [['price', 'Asking price ($)'], ['cashFlow', 'Yearly cash flow on tax returns ($)'], ['manager', 'Manager salary if you won\'t run it ($)'], ['rate', 'Interest rate (%)'], ['term', 'Loan term (years)'], ['down', 'Down payment (% of price)'], ['sellerNote', 'Seller loan on full standby (% of price)'], ['workingCap', 'Working capital you\'ll need ($)'], ['fees', 'SBA fees and closing costs ($)']];
 return Object.assign({
+onDownload: () => {
+const q = (v) => { const t = String(v == null ? '' : v); return /[",\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; };
+const head = ['Business', 'Approved', 'State', 'County', 'City', 'Trade', 'Loan amount', 'Lender', 'Term (months)', 'Jobs reported', 'Deal type', 'Outcome'];
+const lines = ['Source: U.S. Small Business Administration 7(a) loan data (FOIA) as of ' + ASOF + ' - https://data.sba.gov/dataset/7a-504-foia', 'Filters: ' + SN2 + ' - trade: ' + (s.fTrade === 'All' ? 'all 12' : s.fTrade) + ' - from becomethenextowner.com', '', head.join(',')];
+rows.forEach((r) => lines.push([r.name, r.date, SN2, r.county, r.city, r.trade, r.amount, r.lender, r.term, r.jobs, r.kind, r.status].map(q).join(',')));
+const blob = new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+a.download = 'next-owner_' + s.dhState + '_' + (s.fTrade === 'All' ? 'all-trades' : s.fTrade.toLowerCase().replace(/[^a-z]+/g, '-')) + '.csv';
+document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+},
 sbaAsof: ASOF,
 dhState: s.dhState, onDhState: (e) => { this.setState({ fCounty: 'All', fCity: 'All', fLender: 'All' }); this.loadState(e.target.value); },
 stateOpts: Object.keys(IX.states).map((k) => ({ v: k, t: IX.states[k].name + ' (' + IX.states[k].buyouts.toLocaleString('en-US') + (IX.states[k].buyouts === 1 ? ' buyout)' : ' buyouts)') })).sort((a, b) => a.t.localeCompare(b.t)),
