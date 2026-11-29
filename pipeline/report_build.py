@@ -104,7 +104,7 @@ H = f'''<section id="report" style="background: #062A30; color: #FFFFFF;">
 <p style="margin: 0; font-size: 14px; line-height: 1.55; color: #4A5E62;"><strong style="color: #12262A;">Where it's changing:</strong> comparing {L-1}–{str(L)[2:]} with {L-3}–{str(L-2)[2:]}, {rise_txt}.</p>
 </div>
 <div style="max-width: 980px; width: 100%; margin: 0 auto;">{map_svg()}</div>
-<span style="font-size: 13px; color: #4A5E62;">Select a state to load its deals below. {{{{mapNote}}}}</span>
+<span style="font-size: 13px; color: #4A5E62;">Select a state to load its deals below. {{{{mapNote}}}} Or <a href="/buyouts/">browse every state and trade</a>.</span>
 </div>
 </section>
 '''

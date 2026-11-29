@@ -39,12 +39,12 @@ attaches them (or they're read from his Downloads folder).
 ## Quarterly refresh (when SBA posts new FOIA files)
 1. Download both 7(a) FOIA CSVs (FY2010-FY2019, FY2020-Present) for the new as-of date.
 2. `python3 pipeline/sba_national.py <dir> YYYY-MM-DD`
-3. `python3 pipeline/report_build.py` (rebuilds the report section: headline numbers, trades, lenders, leaders, risers)
+3. `python3 pipeline/report_build.py` and `python3 pipeline/pages_build.py` (676 state/trade pages + sitemap.xml; pages with <3 buyouts are noindex) (rebuilds the report section: headline numbers, trades, lenders, leaders, risers)
 4. `python3 pipeline/build_site.py`, review, commit, push (GitHub Pages serves becomethenextowner.com).
 
 ## Weekly roadmap (Sundays)
-Done: (1) nationwide deal history; quarterly report section (direction C) with clickable map; top-10 lenders nationwide plus per-state lender view.
-Next: Q2–Q3 2026 report as email sign-up incentive; email tool with state/trade preferences + privacy page; weekly license-change alerts (Florida first); state-and-trade landing pages for search; Long-established shops beyond Florida (Texas next).
+Done: (1) nationwide deal history; quarterly report section (direction C) with clickable map; top-10 lenders nationwide plus per-state lender view; 676 state-and-trade pages for search (/buyouts/) with sitemap.
+Next: Q2–Q3 2026 report as email sign-up incentive; email tool with state/trade preferences + privacy page; weekly license-change alerts (Florida first); Long-established shops beyond Florida (Texas next).
 1. Nationwide deal history (all states, from the same SBA files) + state filter.
 2. Texas licenses (TDLR) for "Long-established shops."
 3. More trades: electrical, roofing, landscaping, etc. (NAICS codes).
