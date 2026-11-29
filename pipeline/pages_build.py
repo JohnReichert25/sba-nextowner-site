@@ -8,7 +8,8 @@ M = ['January','February','March','April','May','June','July','August','Septembe
 ay, am, ad = IX['asof'].split('-'); ASOF = f'{M[int(am)-1]} {int(ad)}, {ay}'
 esc = html.escape
 TR_GROUP = lambda t: 'Plumbing & HVAC' if t in ('HVAC', 'Plumbing') else t
-slug = lambda t: re.sub(r'[^a-z0-9]+', '-', t.lower().replace('&', 'and')).strip('-')
+slug = lambda t: re.sub(r'[^a-z0-9]+', '-', tl(t).replace('&', 'and')).strip('-')
+tl = lambda t: t.lower().replace('hvac', 'HVAC')
 money = lambda x: '$' + f'{round(x):,}'
 def mk(x): return f'${x/1e6:.1f}M' if x >= 1e6 else f'${x/1000:,.0f}K'
 def dt(d): return f'{M[int(d[5:7])-1][:3]} {int(d[8:10])}, {d[:4]}'
@@ -68,18 +69,18 @@ for f in sorted(glob.glob('data/sba/*.json')):
         recent = sorted(T['bo'], key=lambda r: r[5], reverse=True)[:25]
         rec_rows = ''.join(f'<tr><td>{esc(r[0])}</td><td>{esc(r[2])}</td><td>{dt(r[5])}</td><td>{money(r[6])}</td><td>{esc(r[7] or "Not reported")}</td><td>{esc(r[11])}</td></tr>' for r in recent)
         top_l = T['lend'].most_common(5)
-        lead = (f'{n} {t.lower()} businesses in {name} were bought with an SBA 7(a) loan between 2018 and {ASOF}, '
-                f'with a median buyout loan of {money(T["med"])}.' if n else f'No SBA-financed {t.lower()} buyouts in {name} are on record since 2018, though {len(T["funded"])} other SBA 7(a) loans went to {t.lower()} businesses here since 2010.')
+        lead = (f'{n} {tl(t)} businesses in {name} were bought with an SBA 7(a) loan between 2018 and {ASOF}, '
+                f'with a median buyout loan of {money(T["med"])}.' if n else f'No SBA-financed {tl(t)} buyouts in {name} are on record since 2018, though {len(T["funded"])} other SBA 7(a) loans went to {tl(t)} businesses here since 2010.')
         if top_l: lead += f' The most active buyout lender here is {top_l[0][0]} ({top_l[0][1]}).'
         if T['res']: lead += f' Of {len(T["res"])} loans from 2010 to 2016 that have finished, {len(T["res"]) - T["co"]} were paid in full.'
-        body = f'''<h1>SBA-financed {esc(t.lower())} buyouts in {esc(name)}</h1><p class="lede">{esc(lead)}</p>
+        body = f'''<h1>SBA-financed {esc(tl(t))} buyouts in {esc(name)}</h1><p class="lede">{esc(lead)}</p>
 <div class="stats"><div class="stat"><b>{n}</b><span>buyouts since 2018</span></div><div class="stat"><b>{mk(T["med"]) if n else "None"}</b><span>median buyout loan</span></div><div class="stat"><b>{len(T["funded"]):,}</b><span>funded SBA loans since 2010</span></div><div class="stat"><b>{(str(len(T["res"]) - T["co"]) + " of " + str(len(T["res"]))) if T["res"] else "None yet"}</b><span>finished 2010–2016 loans paid in full</span></div></div>
 <div class="card">{yearbars(trs)}</div>
 {('<h2>Most active buyout lenders</h2><div class="card"><table><thead><tr><th>Lender</th><th>Buyouts</th></tr></thead><tbody>' + ''.join(f'<tr><td>{esc(l)}</td><td>{c}</td></tr>' for l, c in top_l) + '</tbody></table></div>') if top_l else ''}
 {('<h2>Most recent buyouts</h2><div class="card"><table><thead><tr><th>Business</th><th>City</th><th>Approved</th><th>SBA loan</th><th>Lender</th><th>Outcome</th></tr></thead><tbody>' + rec_rows + '</tbody></table></div><p class="note">The loan is what SBA guaranteed, not the sale price, which is not public. Full list, filters and spreadsheet download on the <a href="/#explore">main site</a>.</p>') if recent else ''}
 <h2>More in {esc(name)}</h2><div class="grid">''' + ''.join(f'<a href="/buyouts/{sslug}/{slug(o)}/"><span>{esc(o)}</span><b>{sum(1 for r in by[o] if r[10] == "Buyout" and r[11] != "Canceled")}</b></a>' for o in sorted(by) if o != t) + '</div>'
         title = f'{t} buyouts in {name}: SBA loan data | Become the Next Owner'
-        desc = f'{n} SBA-financed {t.lower()} buyouts in {name} since 2018, median loan {money(T["med"]) if n else "n/a"}. Lenders, recent deals and outcomes, cited to SBA data.'
+        desc = f'{n} SBA-financed {tl(t)} buyouts in {name} since 2018, median loan {money(T["med"]) if n else "n/a"}. Lenders, recent deals and outcomes, cited to SBA data.'
         u = page(path, title, desc, body, noindex=(n < 3), crumbs=(('All states', '/buyouts/'), (name, f'/buyouts/{sslug}/')))
         if n >= 3: urls.append(u)
         tcards.append((t, n))
