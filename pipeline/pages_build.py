@@ -8,7 +8,7 @@ M = ['January','February','March','April','May','June','July','August','Septembe
 ay, am, ad = IX['asof'].split('-'); ASOF = f'{M[int(am)-1]} {int(ad)}, {ay}'
 esc = html.escape
 TR_GROUP = lambda t: 'Plumbing & HVAC' if t in ('HVAC', 'Plumbing') else t
-slug = lambda t: re.sub(r'[^a-z0-9]+', '-', tl(t).replace('&', 'and')).strip('-')
+slug = lambda t: re.sub(r'[^a-z0-9]+', '-', t.lower().replace('&', 'and')).strip('-')
 tl = lambda t: t.lower().replace('hvac', 'HVAC')
 money = lambda x: '$' + f'{round(x):,}'
 def mk(x): return f'${x/1e6:.1f}M' if x >= 1e6 else f'${x/1000:,.0f}K'
