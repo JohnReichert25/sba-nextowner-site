@@ -307,10 +307,23 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
 </div>
 </section>
 
-<section id="free" style="padding: 0 24px 72px;">
-<div style="max-width: 1240px; margin: 0 auto; background: #062A30; color: #FFFFFF; border-radius: 12px; padding: 28px 30px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;">
-<span style="font-size: clamp(22px, 2.6vw, 30px); font-weight: 700; font-stretch: 115%;">Free while we build. Every number cited to its source.</span>
-<a href="#check" style="text-decoration: none; background: #F2B544; color: #062A30; padding: 14px 22px; border-radius: 6px; font-weight: 700; font-size: 16px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center;">Check my deal</a>
+<section id="signup" style="padding: 0 24px 72px;">
+<div style="max-width: 1240px; margin: 0 auto; background: #062A30; color: #FFFFFF; border-radius: 12px; padding: 32px 30px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 28px; align-items: center;">
+<div style="display: flex; flex-direction: column; gap: 10px;">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #F2B544;">THE MAIN STREET BUYOUT REPORT</span>
+<h2 style="margin: 0; font-size: clamp(24px, 2.8vw, 34px); font-weight: 700; font-stretch: 115%; line-height: 1.15;">Get the report each quarter. Free.</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #C9D8D6;">New SBA buyout numbers for your state and trade, sent when the SBA releases its quarterly data. One email a quarter, every number cited. Unsubscribe any time.</p>
+</div>
+<form onSubmit="{onSubscribe}" style="display: flex; flex-direction: column; gap: 12px;">
+<div style="display: flex; flex-direction: column; gap: 5px;"><label for="su-email" style="font-size: 14px; color: #C9D8D6;">Email address</label><input id="su-email" type="email" autocomplete="email" required value="{suEmail}" onInput="{onSuEmail}" style="min-height: 48px; padding: 0 12px; border: 1px solid #5F8A8F; border-radius: 6px; font-size: 16px; font-family: Archivo, sans-serif; background: #FFFFFF; color: #062A30; width: 100%; box-sizing: border-box;"></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 12px;">
+<div style="display: flex; flex-direction: column; gap: 5px;"><label for="su-state" style="font-size: 14px; color: #C9D8D6;">Your state (optional)</label><select id="su-state" value="{suState}" onChange="{onSuState}" style="min-height: 48px; padding: 0 12px; border: 1px solid #5F8A8F; border-radius: 6px; font-size: 16px; font-family: Archivo, sans-serif; background: #FFFFFF; color: #062A30; width: 100%; box-sizing: border-box;"><sc-for list="{suStateOpts}" as="o" hint-placeholder-count="3"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></div>
+<div style="display: flex; flex-direction: column; gap: 5px;"><label for="su-trade" style="font-size: 14px; color: #C9D8D6;">Trade you're looking at (optional)</label><select id="su-trade" value="{suTrade}" onChange="{onSuTrade}" style="min-height: 48px; padding: 0 12px; border: 1px solid #5F8A8F; border-radius: 6px; font-size: 16px; font-family: Archivo, sans-serif; background: #FFFFFF; color: #062A30; width: 100%; box-sizing: border-box;"><sc-for list="{suTradeOpts}" as="o" hint-placeholder-count="3"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></div>
+</div>
+<button type="submit" style="min-height: 48px; border: none; background: #F2B544; color: #062A30; border-radius: 6px; font-size: 16px; font-weight: 700; font-family: Archivo, sans-serif; cursor: pointer;">{suBtn}</button>
+<p role="status" aria-live="polite" style="margin: 0; font-size: 14px; line-height: 1.5; color: {suMsgColor};">{suMsg}</p>
+<p style="margin: 0; font-size: 12px; line-height: 1.5; color: #9DB5B5;">We use Kit to send the report. Your email, state and trade are used only for this report and never sold.</p>
+</form>
 </div>
 </section>
 
@@ -320,7 +333,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
 <div>Become the Next Owner, built by John Reichert, Saratoga Springs, New York.</div>
 <div>Contact: <a href="mailto:hello@becomethenextowner.com" style="color: #C9D8D6;">hello@becomethenextowner.com</a> · Support: <a href="mailto:support@becomethenextowner.com" style="color: #C9D8D6;">support@becomethenextowner.com</a></div>
 <div><a href="/buyouts/" style="color: #C9D8D6;">Browse SBA buyouts by state and trade</a></div>
-<div>Privacy: answers to the readiness check stay in your browser and are never collected, saved or shared. We don't collect any personal information on this site. For privacy questions or removal requests, email <a href="mailto:support@becomethenextowner.com" style="color: #C9D8D6;">support@becomethenextowner.com</a>.</div>
+<div>Privacy: answers to the readiness check stay in your browser and are never collected, saved or shared. If you sign up for the report, your email address and the state and trade you pick are stored by our email provider, Kit, only to send the report; every email has an unsubscribe link. For privacy questions or removal requests, email <a href="mailto:support@becomethenextowner.com" style="color: #C9D8D6;">support@becomethenextowner.com</a>.</div>
 <div>Information only. Not advice, a valuation, a loan commitment or a brokerage service. We show business-level fields only; owners can request removal.</div>
 </div>
 </footer>
@@ -405,7 +418,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
 class Component extends DCLogic {
 constructor(props) {
 super(props);
-this.state = { tab: 'history', profile: '', infoKey: '', fSort: 'new', fYear: 'All', fCounty: 'All', fCity: 'All', fTrade: 'All', fSize: 'All', fKind: 'All', fLender: 'All', fOutcome: 'funded', price: 900000, cashFlow: 220000, manager: 0, rate: 10, term: 10, down: 10, sellerNote: 5, workingCap: 50000, fees: 30000, cmCounty: 'All', cmTrade: 'All', cmOne: 'any', saleCounty: 'Hillsborough', cPrice: 900000, cf: 220000, cDown: 90000, seller: 0, runSelf: 'yes', exp: '3', credit: '720', reserves: 40000, returns: 'yes', matches: 'yes', elig: 'none', dhState: 'FL', lenderView: 'nat', dataTick: 0, loadErr: '' };
+this.state = { tab: 'history', profile: '', infoKey: '', fSort: 'new', fYear: 'All', fCounty: 'All', fCity: 'All', fTrade: 'All', fSize: 'All', fKind: 'All', fLender: 'All', fOutcome: 'funded', price: 900000, cashFlow: 220000, manager: 0, rate: 10, term: 10, down: 10, sellerNote: 5, workingCap: 50000, fees: 30000, cmCounty: 'All', cmTrade: 'All', cmOne: 'any', saleCounty: 'Hillsborough', cPrice: 900000, cf: 220000, cDown: 90000, seller: 0, runSelf: 'yes', exp: '3', credit: '720', reserves: 40000, returns: 'yes', matches: 'yes', elig: 'none', dhState: 'FL', lenderView: 'nat', dataTick: 0, suEmail: '', suState: '', suTrade: '', suStatus: '', loadErr: '' };
 this.cache = {};
 this.loadState('FL');
 }
@@ -598,6 +611,28 @@ lvNote: loading ? 'Loading ' + SN2 + '…' : (top.length ? bo.length + ' buyouts
 mapClick: Object.keys(IX.states).reduce((o, k) => { o[k] = () => { this.setState({ fCounty: 'All', fCity: 'All', fLender: 'All', tab: 'history', lenderView: 'st' }); this.loadState(k); setTimeout(() => { const el = document.getElementById('explore'); if (el) el.scrollIntoView({ behavior: 'smooth' }); }, 60); }; return o; }, {}),
 mapStroke: Object.keys(IX.states).reduce((o, k) => { o[k] = k === s.dhState ? '#F2B544' : 'none'; return o; }, {}),
 mapNote: 'Now showing: ' + SN2 + '.',
+suEmail: s.suEmail, onSuEmail: (e) => { this.state.suEmail = e.target.value; },
+suState: s.suState, onSuState: (e) => { this.state.suState = e.target.value; },
+suTrade: s.suTrade, onSuTrade: (e) => { this.state.suTrade = e.target.value; },
+suStateOpts: [{ v: '', t: 'Any state' }].concat(Object.keys(IX.states).map((k) => ({ v: IX.states[k].name, t: IX.states[k].name })).sort((a, b) => a.t.localeCompare(b.t))),
+suTradeOpts: [{ v: '', t: 'Any trade' }].concat(tradeOrder.map((t) => ({ v: t, t: t }))),
+suBtn: s.suStatus === 'sending' ? 'Signing you up\u2026' : 'Send me the report',
+suMsg: s.suStatus === 'ok' ? 'Almost done. Check your inbox and click the confirmation link from Kit.' : (s.suStatus === 'bad' ? 'Please enter a valid email address.' : (s.suStatus === 'err' ? 'That did not go through. Try again, or email hello@becomethenextowner.com and we will add you.' : '')),
+suMsgColor: s.suStatus === 'ok' ? '#F2B544' : '#FFD7D0',
+onSubscribe: async (e) => {
+e.preventDefault();
+const em = (this.state.suEmail || '').trim();
+if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { this.setState({ suStatus: 'bad' }); return; }
+this.setState({ suStatus: 'sending' });
+const fd = new FormData(); fd.append('email_address', em); fd.append('fields[state]', this.state.suState || ''); fd.append('fields[trade]', this.state.suTrade || '');
+const url = 'https://app.kit.com/forms/10358171/subscriptions';
+try {
+const r = await fetch(url, { method: 'POST', body: fd, headers: { Accept: 'application/json' } });
+this.setState({ suStatus: r.ok ? 'ok' : 'err' });
+} catch (err) {
+try { await fetch(url, { method: 'POST', body: fd, mode: 'no-cors' }); this.setState({ suStatus: 'ok' }); } catch (e2) { this.setState({ suStatus: 'err' }); }
+}
+},
 onDownload: () => {
 const q = (v) => { const t = String(v == null ? '' : v); return /[",\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; };
 const head = ['Business', 'Approved', 'State', 'County', 'City', 'Trade', 'Loan amount', 'Lender', 'Term (months)', 'Jobs reported', 'Deal type', 'Outcome'];
