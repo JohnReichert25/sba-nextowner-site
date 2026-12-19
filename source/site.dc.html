@@ -193,13 +193,16 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
 <div>
 <div style="padding: 24px 24px 8px; display: flex; flex-direction: column; gap: 8px; max-width: 900px;">
 <h2 style="margin: 0; font-size: 26px; font-weight: 700; font-stretch: 115%; color: #062A30;">Long-established shops</h2>
-<p style="margin: 0; font-size: 16px; line-height: 1.6;">Active Florida plumbing and air-conditioning businesses whose license holder was first licensed in 2000 or earlier. A long-held license is a fact from the state, not a sign the owner wants to sell. It tells you who's been doing this the longest, so you know who to get to know.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.6;">{{cmIntro}}</p>
 </div>
+<div style="padding: 8px 24px 0;"><div style="display: inline-flex; flex-direction: column; gap: 5px;"><label for="cm-state" style="font-size: 13px; font-weight: 700;">State</label><select id="cm-state" value="{{dhState}}" onChange="{{onDhState}}" style="min-height: 46px; min-width: 220px; padding: 0 10px; border: 2px solid #062A30; border-radius: 6px; font-size: 16px; font-weight: 600; font-family: Archivo, sans-serif; background: #FFFFFF; color: #062A30;"><sc-for list="{{stateOpts}}" as="o" hint-placeholder-count="3"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></div></div>
+<sc-if value="{{cmNone}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 8px 24px 28px; font-size: 16px; line-height: 1.6;">{{cmNoneText}}</p></sc-if>
+<sc-if value="{{cmAvail}}" hint-placeholder-val="{{ true }}">
 <div style="padding: 8px 24px 14px; display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end;">
 <div style="display: flex; flex-direction: column; gap: 5px;"><label for="cm-county" style="font-size: 13px; font-weight: 700;">County</label><select id="cm-county" value="{{cmCounty}}" onChange="{{onCmCounty}}" style="{{hSelect}}"><sc-for list="{{cmCountyOpts}}" as="o" hint-placeholder-count="3"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></div>
-<div style="display: flex; flex-direction: column; gap: 5px;"><label for="cm-trade" style="font-size: 13px; font-weight: 700;">Trade</label><select id="cm-trade" value="{{cmTrade}}" onChange="{{onCmTrade}}" style="{{hSelect}}"><option value="All">All</option><option value="HVAC">HVAC</option><option value="Plumbing">Plumbing</option></select></div>
-<div style="display: flex; flex-direction: column; gap: 5px;"><label for="cm-one" style="font-size: 13px; font-weight: 700;">License holders on file</label><select id="cm-one" value="{{cmOne}}" onChange="{{onCmOne}}" style="{{hSelect}}"><option value="any">Any number</option><option value="one">Only one</option></select></div>
-<span style="font-size: 15px; padding-bottom: 12px;"><strong>{{cmCount}}</strong> businesses{{cmShownText}}</span>
+<div style="display: flex; flex-direction: column; gap: 5px;"><label for="cm-trade" style="font-size: 13px; font-weight: 700;">Trade</label><select id="cm-trade" value="{{cmTrade}}" onChange="{{onCmTrade}}" style="{{hSelect}}"><sc-for list="{{cmTradeOpts}}" as="o" hint-placeholder-count="3"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></div>
+<sc-if value="{{cmIsFL}}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-direction: column; gap: 5px;"><label for="cm-one" style="font-size: 13px; font-weight: 700;">License holders on file</label><select id="cm-one" value="{{cmOne}}" onChange="{{onCmOne}}" style="{{hSelect}}"><option value="any">Any number</option><option value="one">Only one</option></select></div></sc-if>
+<span style="font-size: 15px; padding-bottom: 12px;"><strong>{{cmCount}}</strong> businesses{{cmShownText}}{{cmSoleText}}</span>
 </div>
 <div style="overflow-x: auto;">
 <table style="width: 100%; min-width: 900px; border-collapse: collapse; font-size: 15px;">
@@ -209,7 +212,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
 <th style="padding: 11px 12px; border-bottom: 1px solid #D5DFDD; font-size: 13px;">County</th>
 <th style="padding: 11px 12px; border-bottom: 1px solid #D5DFDD; font-size: 13px;">Trade</th>
 <th style="padding: 11px 12px; border-bottom: 1px solid #D5DFDD; font-size: 13px;">First licensed</th>
-<th style="padding: 11px 12px; border-bottom: 1px solid #D5DFDD; font-size: 13px;">License holders</th>
+<th style="padding: 11px 12px; border-bottom: 1px solid #D5DFDD; font-size: 13px;">{{cmCol6}}</th>
 <th style="padding: 11px 24px 11px 12px; border-bottom: 1px solid #D5DFDD; font-size: 13px;">State license</th>
 </tr></thead>
 <tbody>
@@ -227,7 +230,8 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
 </tbody>
 </table>
 </div>
-<div style="padding: 14px 24px 18px; font-size: 13px; line-height: 1.7; color: #4A5E62; border-top: 1px solid #D5DFDD; background: #FAFCFB;">Source: Florida Department of Business and Professional Regulation, <a href="https://www2.myfloridalicense.com/sto/file_download/extracts//CONSTRUCTIONLICENSE_1.csv">construction licensee file</a>, downloaded Oct 28, 2026. Includes current, active air-conditioning, mechanical and plumbing licenses (certified and registered) held under a business name. "First licensed" is the license holder's original licensure date. County is the county on the license record. Out of 18,907 active plumbing and HVAC businesses in the file. Verify any license at <a href="https://www.myfloridalicense.com">myfloridalicense.com</a>.</div>
+<sc-if value="{{cmIsFL}}" hint-placeholder-val="{{ true }}"><div style="padding: 14px 24px 18px; font-size: 13px; line-height: 1.7; color: #4A5E62; border-top: 1px solid #D5DFDD; background: #FAFCFB;">Source: Florida Department of Business and Professional Regulation, <a href="https://www2.myfloridalicense.com/sto/file_download/extracts//CONSTRUCTIONLICENSE_1.csv">construction licensee file</a>, downloaded Oct 28, 2026. Includes current, active air-conditioning, mechanical and plumbing licenses (certified and registered) held under a business name. "First licensed" is the license holder's original licensure date. County is the county on the license record. Out of 18,907 active plumbing and HVAC businesses in the file. Verify any license at <a href="https://www.myfloridalicense.com">myfloridalicense.com</a>.</div></sc-if><sc-if value="{{cmIsCA}}" hint-placeholder-val="{{ false }}"><div style="padding: 14px 24px 18px; font-size: 13px; line-height: 1.7; color: #4A5E62; border-top: 1px solid #D5DFDD; background: #FAFCFB;">Source: California Contractors State License Board, <a href="https://www.cslb.ca.gov/OnlineServices/DataPortal/ContractorList">Master List of California Licensed Contractors</a> (License Master), updated {{caAsof}}. Includes licenses in good standing (status clear, not expired) with an HVAC (C-20), plumbing (C-36), electrical (C-10), roofing (C-39), painting (C-33), flooring (C-15), landscaping (C-27) or earthwork (C-12) classification, first issued in 2000 or earlier. Licenses that also hold California’s A (General Engineering) class are left out ({{caExclA}} of them): those are large civil and heavy-construction firms, not owner-run shops. Sole-owner licenses are counted but not named. "Workers’ comp" is the coverage filed with CSLB; HVAC and roofing contractors must carry it whether or not they have employees, so for those trades it says nothing about headcount. Out of {{caActive}} active licenses in these trades. A business licensed in several of these trades appears once. Verify any license at <a href="https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/CheckLicense.aspx">cslb.ca.gov</a>.</div></sc-if>
+</sc-if>
 </div>
 </sc-if>
 
@@ -504,9 +508,20 @@ outcome: Object.assign({ title: 'Outcome', what: 'Paid in full or charged off (t
 const infoH = {};
 Object.keys(INFO).forEach((k) => { infoH[k] = () => this.setState({ infoKey: s.infoKey === k ? '' : k }); });
 
-const CM = this.comingData().filter((c) => !/^(individual|none|n\/?a|self|same|owner|sole proprietor|unknown|-+)$/i.test(c[0].trim()));
-const cmPool = CM.filter((c) => (s.cmCounty === 'All' || c[3] === s.cmCounty) && (s.cmTrade === 'All' || c[1] === s.cmTrade) && (s.cmOne === 'any' || c[5] === 1));
+const CMFL = this.comingData().filter((c) => !/^(individual|none|n\/?a|self|same|owner|sole proprietor|unknown|-+)$/i.test(c[0].trim()));
+const cmIsFL = s.dhState === 'FL', cmIsCA = s.dhState === 'CA';
+if (cmIsCA && s.tab === 'coming' && !this._ca && !this._caLoading) {
+this._caLoading = true;
+fetch('/data/ca_long.json', { cache: 'no-cache' }).then((r) => r.json()).then((j) => { this._ca = j; this.setState({ dataTick: this.state.dataTick + 1 }); }).catch(() => { this._caLoading = false; this._caErr = true; this.setState({ dataTick: this.state.dataTick + 1 }); });
+}
+const CA = this._ca || { rows: [], active: {}, soleOld: {}, asof: '' };
+const CM = cmIsCA ? CA.rows : CMFL;
+const cmFlIntro = "Active Florida plumbing and air-conditioning businesses whose license holder was first licensed in 2000 or earlier. A long-held license is a fact from the state, not a sign the owner wants to sell. It tells you who's been doing this the longest, so you know who to get to know.";
+const caTrades = ['HVAC', 'Plumbing', 'Electrical', 'Roofing', 'Painting', 'Flooring', 'Landscaping', 'Excavation & site prep'];
+const caSole = s.cmCounty !== 'All' ? 0 : (s.cmTrade === 'All' ? (CA.soleAll || 0) : (CA.soleOld[s.cmTrade] || 0));
+const cmPool = CM.filter((c) => (s.cmCounty === 'All' || c[3] === s.cmCounty) && (s.cmTrade === 'All' || c[1] === s.cmTrade || (cmIsCA && c[1].split(', ').indexOf(s.cmTrade) >= 0)) && (cmIsCA || s.cmOne === 'any' || c[5] === 1));
 const cmShown = cmPool.slice(0, 60).map((c) => ({ biz: c[0], trade: c[1], city: c[2], county: c[3], year: c[4].slice(0, 4), ago: String(2026 - Number(c[4].slice(0, 4))), holders: String(c[5]), lic: c[6] }));
+const cmLoadingCA = cmIsCA && !this._ca;
 const cmCounties = CM.map((c) => c[3]).filter((v, i, a) => a.indexOf(v) === i).sort();
 const BB = 'https://www.bizbuysell.com/florida/';
 const saleLinks = [
@@ -608,7 +623,7 @@ lvRows: top.map((n) => ({ name: n, n: String(cnt[n]), sub: (tot[n] || 0).toLocal
 lvNote: loading ? 'Loading ' + SN2 + '…' : (top.length ? bo.length + ' buyouts in ' + SN2 + ' had a lender on record. Pick another state on the map to compare.' : 'No buyouts with a lender on record in ' + SN2 + ' yet. Try a neighboring state on the map.')
 };
 })(),
-mapClick: Object.keys(IX.states).reduce((o, k) => { o[k] = () => { this.setState({ fCounty: 'All', fCity: 'All', fLender: 'All', tab: 'history', lenderView: 'st' }); this.loadState(k); setTimeout(() => { const el = document.getElementById('explore'); if (el) el.scrollIntoView({ behavior: 'smooth' }); }, 60); }; return o; }, {}),
+mapClick: Object.keys(IX.states).reduce((o, k) => { o[k] = () => { this.setState({ fCounty: 'All', fCity: 'All', fLender: 'All', cmCounty: 'All', cmTrade: 'All', cmOne: 'any', tab: 'history', lenderView: 'st' }); this.loadState(k); setTimeout(() => { const el = document.getElementById('explore'); if (el) el.scrollIntoView({ behavior: 'smooth' }); }, 60); }; return o; }, {}),
 mapStroke: Object.keys(IX.states).reduce((o, k) => { o[k] = k === s.dhState ? '#F2B544' : 'none'; return o; }, {}),
 mapNote: 'Now showing: ' + SN2 + '.',
 suEmail: s.suEmail, onSuEmail: (e) => { this.state.suEmail = e.target.value; },
@@ -644,7 +659,7 @@ a.download = 'next-owner_' + s.dhState + '_' + (s.fTrade === 'All' ? 'all-trades
 document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
 },
 sbaAsof: ASOF,
-dhState: s.dhState, onDhState: (e) => { this.setState({ fCounty: 'All', fCity: 'All', fLender: 'All' }); this.loadState(e.target.value); },
+dhState: s.dhState, onDhState: (e) => { this.setState({ fCounty: 'All', fCity: 'All', fLender: 'All', cmCounty: 'All', cmTrade: 'All', cmOne: 'any' }); this.loadState(e.target.value); },
 stateOpts: Object.keys(IX.states).map((k) => ({ v: k, t: IX.states[k].name + ' (' + IX.states[k].buyouts.toLocaleString('en-US') + (IX.states[k].buyouts === 1 ? ' buyout)' : ' buyouts)') })).sort((a, b) => a.t.localeCompare(b.t)),
 loadText: s.loadErr === s.dhState ? 'Could not load ' + SN2 + '. Pick it again to retry.' : (loading ? 'Loading ' + SN2 + '\u2026' : all.length.toLocaleString('en-US') + ' SBA 7(a) loans in ' + SN2 + ' since 2010, records as of ' + ASOF + '.'),
 tradeOpts: [{ v: 'All', t: 'All trades' }].concat(tradeOrder.map((t) => ({ v: t, t: t }))),
@@ -652,6 +667,14 @@ insBo: loading ? '\u2026' : trBo.length.toLocaleString('en-US'), insBoText: 'SBA
 insMed: loading ? '\u2026' : (trBo.length ? '$' + Math.round(trMed).toLocaleString('en-US') : 'None yet'), insMedText: 'median buyout loan',
 insPif: loading ? '\u2026' : (trRes.length ? (trRes.length - trCo).toLocaleString('en-US') + ' of ' + trRes.length.toLocaleString('en-US') : 'None'), insPifText: 'finished loans from 2010 to 2016 were paid in full; ' + trCo.toLocaleString('en-US') + ' were charged off',
 insFunded: loading ? '\u2026' : trFunded.length.toLocaleString('en-US'), insFundedText: 'funded SBA 7(a) loans to ' + tradeLabel + ' in ' + SN2 + ' since 2010',
+cmIsFL: cmIsFL, cmIsCA: cmIsCA, cmAvail: (cmIsFL || cmIsCA) && !cmLoadingCA, cmNone: !(cmIsFL || cmIsCA) || cmLoadingCA,
+cmNoneText: cmLoadingCA ? (this._caErr ? 'Could not load the California list. Pick California again to retry.' : 'Loading California contractor licenses\u2026') : 'Long-established shops are available for Florida and California so far. Pick one of them in the state menu above.',
+cmIntro: cmIsCA ? 'Active California contractors in eight trades whose state license was first issued in 2000 or earlier. A long-held license is a fact from the state, not a sign the owner wants to sell. It tells you who\u2019s been doing this the longest, so you know who to get to know.' : cmFlIntro,
+cmTradeOpts: [{ v: 'All', t: 'All' }].concat((cmIsCA ? caTrades : ['HVAC', 'Plumbing']).map((t) => ({ v: t, t: t }))),
+cmCol6: cmIsCA ? 'Workers\u2019 comp' : 'License holders',
+cmSoleText: cmIsCA && caSole ? ' Plus ' + caSole.toLocaleString('en-US') + ' sole owners licensed that long, not named here.' : '',
+caAsof: CA.asof ? (['January','February','March','April','May','June','July','August','September','October','November','December'][Number(CA.asof.slice(5, 7)) - 1] + ' ' + Number(CA.asof.slice(8, 10)) + ', ' + CA.asof.slice(0, 4)) : '',
+caActive: (CA.activeAll || 0).toLocaleString('en-US'), caExclA: (CA.excludedA || 0).toLocaleString('en-US'),
 cmCounty: s.cmCounty, cmTrade: s.cmTrade, cmOne: s.cmOne, onCmCounty: setK('cmCounty'), onCmTrade: setK('cmTrade'), onCmOne: setK('cmOne'), cmCountyOpts: opts(cmCounties), cmRows: cmShown, cmCount: cmPool.length.toLocaleString('en-US'), cmShownText: cmPool.length > 60 ? ', showing the 60 licensed longest. Pick a county to see more.' : '.', saleLinks: saleLinks,
 openLake: open('LAKE AREA HEATING AND AIR'),
 fKind: s.fKind, fLender: s.fLender, fOutcome: s.fOutcome, onKind: setK('fKind'), onLender: setK('fLender'), onOutcome: setK('fOutcome'), lenderOpts: opts(uniq(lenderList)), moreText: rows.length > LIMIT ? ', showing the newest ' + LIMIT + '. Narrow with the column filters.' : '.',
