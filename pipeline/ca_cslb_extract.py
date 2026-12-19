@@ -1,0 +1,62 @@
+"""California long-established contractor shops from the CSLB Master License File.
+
+Source: California Contractors State License Board, Master List of California Licensed Contractors
+(License Master, CSV), https://www.cslb.ca.gov/OnlineServices/DataPortal/ContractorList
+
+Usage: python3 pipeline/ca_cslb_extract.py MasterLicenseData.csv YYYY-MM-DD
+  (the date is the "Updated as of" date shown under the download link)
+
+Writes data/ca_long.json: active (status CLEAR, not expired) licenses in our trades, first issued
+in 2000 or earlier. Sole-owner licenses are counted but not named (their business name is usually
+the owner's own name). Workers' comp status is reported as filed; HVAC (C-20) and roofing (C-39)
+must carry it regardless of employees, so the site never reads it as a headcount for those trades.
+"""
+import csv, json, sys, collections
+
+TRADES = {'C20': 'HVAC', 'C36': 'Plumbing', 'C10': 'Electrical', 'C39': 'Roofing', 'C33': 'Painting',
+          'C15': 'Flooring', 'C27': 'Landscaping', 'C12': 'Excavation & site prep'}
+WC = {'Exempt': 'Exempt (no employees declared)', "Workers' Compensation Insurance": 'Carries workers\u2019 comp',
+      'Self-Insured': 'Self-insured', 'Leasing Firm, Temp Agency, etc': 'Leased staff',
+      'License does not have current W/C': 'None on file', 'Out of State': 'Out of state'}
+CUTOFF = '2000-12-31'
+
+
+def iso(d):
+    d = (d or '').strip()
+    if not d:
+        return ''
+    m, dd, y = d.split('/')
+    return f'{y}-{m}-{dd}'
+
+
+def main(src, asof):
+    named, active, sole_old = [], collections.Counter(), collections.Counter()
+    for r in csv.DictReader(open(src, encoding='latin-1')):
+        if (r.get('PrimaryStatus') or '') != 'CLEAR' or iso(r.get('ExpirationDate')) < asof:
+            continue
+        if (r.get('State') or '').strip() != 'CA':
+            continue
+        cls = [x for x in (r.get('Classifications(s)') or '').replace(' ', '').split('|') if x in TRADES]
+        if not cls:
+            continue
+        issued = iso(r.get('IssueDate'))
+        sole = (r.get('BusinessType') or '').strip() == 'Sole Owner'
+        for c in cls:
+            t = TRADES[c]
+            active[t] += 1
+            if not issued or issued > CUTOFF:
+                continue
+            if sole:
+                sole_old[t] += 1
+                continue
+            named.append([(r.get('BusinessName') or '').strip().title(), t, (r.get('City') or '').strip().title(),
+                          (r.get('County') or '').strip(), issued,
+                          WC.get((r.get('WorkersCompCoverageType') or '').strip(), 'Not reported'), r['LicenseNo']])
+    named.sort(key=lambda x: x[4])
+    out = {'asof': asof, 'active': dict(active), 'soleOld': dict(sole_old), 'rows': named}
+    json.dump(out, open('data/ca_long.json', 'w'), separators=(',', ':'))
+    print(len(named), 'named;', sum(sole_old.values()), 'sole owners withheld;', sum(active.values()), 'active trade licenses')
+
+
+if __name__ == '__main__':
+    main(sys.argv[1], sys.argv[2])
