@@ -548,7 +548,7 @@ const CMFL = this.comingData().filter((c) => !/^(individual|none|n\/?a|self|same
 const cmIsFL = s.dhState === 'FL', cmIsCA = s.dhState === 'CA';
 if (cmIsCA && s.tab === 'coming' && !this._ca && !this._caLoading) {
 this._caLoading = true;
-fetch('/data/ca_long.json').then((r) => r.json()).then((j) => { this._ca = j; this.setState({ dataTick: this.state.dataTick + 1 }); }).catch(() => { this._caLoading = false; this._caErr = true; this.setState({ dataTick: this.state.dataTick + 1 }); });
+fetch('/data/ca_long.json', { cache: 'no-cache' }).then((r) => r.json()).then((j) => { this._ca = j; this.setState({ dataTick: this.state.dataTick + 1 }); }).catch(() => { this._caLoading = false; this._caErr = true; this.setState({ dataTick: this.state.dataTick + 1 }); });
 }
 const CA = this._ca || { rows: [], active: {}, soleOld: {}, asof: '' };
 const CM = cmIsCA ? CA.rows : CMFL;
