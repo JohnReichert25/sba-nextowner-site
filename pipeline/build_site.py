@@ -13,6 +13,8 @@ body=re.sub(r'<sc-for ([^>]*)>',r'<template data-sc="for" \1>',body).replace('</
 body=re.sub(r'<sc-if ([^>]*)>',r'<template data-sc="if" \1>',body).replace('</sc-if>','</template>')
 body=re.sub(r'minmax\((\d+px), 1fr\)',r'minmax(min(\1, 100%), 1fr)',body)
 body=body.replace('type="number"','type="text" inputmode="numeric"')
+# keep crawlers from following unrendered links like href="{{ev.url}}": store them as data-href, set href when rendered
+body=re.sub(r'href="(\{\{[^}]+\}\})"', r'data-href="\1"', body)
 engine=r'''
 class DCLogic{constructor(p){this.props=p||{};}setState(o){Object.assign(this.state,o);if(window.__render)window.__render();}}
 JSCODE
@@ -33,6 +35,7 @@ function proc(node,sc,out){
  [...node.attributes].forEach(a=>{const n=a.name;const m=a.value.match(whole);
   if(n.startsWith('on')){el.removeAttribute(n);if(m){const f=get(sc,m[1]);if(typeof f==='function')el.addEventListener(n.slice(2),f);}return;}
   if(n.startsWith('hint-')){el.removeAttribute(n);return;}
+  if(n==='data-href'){el.removeAttribute(n);const h=interp(a.value,sc);if(h)el.setAttribute('href',h);return;}
   if(n==='value'&&(node.tagName==='SELECT'||node.tagName==='INPUT')){val=interp(a.value,sc);}
   el.setAttribute(n,interp(a.value,sc));});
  node.childNodes.forEach(c=>proc(c,sc,el));
