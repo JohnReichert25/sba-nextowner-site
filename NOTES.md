@@ -35,6 +35,18 @@ attaches them (or they're read from his Downloads folder).
 - Business-level fields only. No owner names, no home addresses. Sole proprietors' names withheld.
 - Readiness check runs only in the visitor's browser; nothing collected.
 - Never call output a valuation, appraisal or advice. No brokering or success fees.
+- More deals does not mean better deals. We are not arbiters of which states are worth showing: every state gets the same treatment, and a state with 2 buyouts and 1 lender shows exactly that.
+- States are prioritized by whether an official source exists, never by deal volume. Where a state's records are organized differently (e.g., New York licenses trades by city and county), we present them the way the state keeps them.
+- Where a layer isn't available for a state, say plainly why (what the state publishes or doesn't), so the buyer can go to the source.
+- Audience: individual buyers of owner-run businesses below private-equity size, building something to keep. We give sourced, traceable data; the buyer decides Plan A, B or C.
+
+## Long-established shops: state source status (checked Dec 19, 2026)
+- FL: live (DBPR construction licensee file, original licensure date).
+- CA: live (CSLB License Master, issue date; A-class General Engineering firms excluded; sole owners counted, not named).
+- TX: TDLR license file has no first-licensed date; using Comptroller sales tax permit data (NAICS + outlet first sales date) once data.texas.gov is back up.
+- OH: OCILB roster has only current-year effective/expiration dates; no first-licensed date.
+- NC: plumbing/HVAC and electrical boards offer one-at-a-time lookups only; full rosters need a public records request.
+- NY: trade licenses are issued by cities and counties, not the state; would have to be built locality by locality.
 
 ## Quarterly refresh (when SBA posts new FOIA files)
 1. Download both 7(a) FOIA CSVs (FY2010-FY2019, FY2020-Present) for the new as-of date.
