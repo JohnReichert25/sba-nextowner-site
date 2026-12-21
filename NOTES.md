@@ -43,7 +43,7 @@ attaches them (or they're read from his Downloads folder).
 ## Long-established shops: state source status (checked Dec 19, 2026)
 - FL: live (DBPR construction licensee file, original licensure date).
 - CA: live (CSLB License Master, issue date; A-class General Engineering firms excluded; sole owners counted, not named).
-- TX: TDLR license file has no first-licensed date; using Comptroller sales tax permit data (NAICS + outlet first sales date) once data.texas.gov is back up.
+- TX: TDLR license file has no first-licensed date; built from Comptroller Active Sales Tax Permit Holders (jrea-zgmq: NAICS + outlet first sales date), pulled Dec 21, 2026 via the portal query API (pipeline/tx_sales_tax_extract.py). Sales-tax-permit holders only; first sales date is the current permit holder's; 1961-09-01 means 1961 or earlier.
 - OH: OCILB roster has only current-year effective/expiration dates; no first-licensed date.
 - NC: plumbing/HVAC and electrical boards offer one-at-a-time lookups only; full rosters need a public records request.
 - NY: trade licenses are issued by cities and counties, not the state; would have to be built locality by locality.
