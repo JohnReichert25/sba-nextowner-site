@@ -46,7 +46,7 @@ attaches them (or they're read from his Downloads folder).
 - TX: TDLR license file has no first-licensed date; built from Comptroller Active Sales Tax Permit Holders (jrea-zgmq: NAICS + outlet first sales date), pulled Dec 21, 2026 via the portal query API (pipeline/tx_sales_tax_extract.py). Sales-tax-permit holders only; first sales date is the current permit holder's; 1961-09-01 means 1961 or earlier.
 - OH: OCILB roster has only current-year effective/expiration dates; no first-licensed date.
 - NC: plumbing/HVAC and electrical boards offer one-at-a-time lookups only; full rosters need a public records request.
-- NY: trade licenses are issued by cities and counties, not the state; would have to be built locality by locality.
+- NY: no statewide trade licensing; built locality by locality. NYC live source: DCWP Issued Licenses (w7w3-xahh), Home Improvement Contractor + Car Wash (car wash licensing began 2017), pipeline/nyc_dcwp_extract.py. NYC DOB plumber/electrician file (t8hj-ruu2) has no issue dates. Next localities: Nassau, Suffolk, Westchester, Rockland, Putnam, etc.
 
 ## Quarterly refresh (when SBA posts new FOIA files)
 1. Download both 7(a) FOIA CSVs (FY2010-FY2019, FY2020-Present) for the new as-of date.
@@ -60,4 +60,4 @@ Next: Q2–Q3 2026 report as email sign-up incentive; email tool with state/trad
 1. Nationwide deal history (all states, from the same SBA files) + state filter.
 2. Texas licenses (TDLR) for "Long-established shops."
 3. More trades: electrical, roofing, landscaping, etc. (NAICS codes).
-4. Next state by buyout volume. Then: Excel download, sample brief, verify SOP against SBA PDF.
+4. Next state by whether an official source with a first-licensed date exists (never by buyout volume). Then: Excel download, sample brief, verify SOP against SBA PDF.
